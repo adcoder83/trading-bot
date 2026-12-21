@@ -1,5 +1,5 @@
 {
-  "cash": 934.5250826580227,
+  "cash": 934.525083,
   "positions": {
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
       "symbol": "BUBU",
@@ -14,8 +14,8 @@
       "entry_ts": 1797873663.2071097,
       "entry_time": "2026-12-21T17:21:03Z",
       "peak_price": 0.0001892,
-      "last_price": 0.0001882,
-      "liquidity": 0.0,
+      "last_price": 0.0001869,
+      "liquidity": 33093.06,
       "missing": 0
     }
   },
@@ -28,6 +28,6 @@
   "wins": 0,
   "realized_pnl": -15.47,
   "started_at": "2026-12-21T16:00:00Z",
-  "last_run": null,
-  "equity": 983.03
+  "last_run": "2026-12-21T18:28:18Z",
+  "equity": 982.69
 }
