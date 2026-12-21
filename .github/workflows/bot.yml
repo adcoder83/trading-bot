@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  push:                      # un cycle aussi quand le code du bot change
+    branches: [main]
+    paths: ["bot.py", ".github/workflows/bot.yml"]
 
 permissions:
   contents: write
