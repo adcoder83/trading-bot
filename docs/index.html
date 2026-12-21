@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memecoin Paper Bot — tableau de bord</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --green: #3fb950; --red: #f85149; --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 40px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  h1 { font-size: 1.5rem; margin: 0; }
+  h2 { font-size: 1.1rem; margin: 28px 0 10px; color: var(--muted); font-weight: 600; }
+  .badge { font-size: .8rem; color: #d29922; border: 1px solid #d29922; border-radius: 999px; padding: 2px 10px; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .card .label { color: var(--muted); font-size: .85rem; }
+  .card .value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .card .sub { font-size: .95rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .chart-wrap { position: relative; height: 320px; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  tr:last-child td { border-bottom: none; }
+  .pos { color: var(--green); } .neg { color: var(--red); }
+  a { color: var(--accent); text-decoration: none; }
+  .empty { color: var(--muted); text-align: center; padding: 18px; }
+  .err { color: var(--red); margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Memecoin Paper Bot</h1>
+    <span class="badge">PAPER TRADING — argent fictif</span>
+  </header>
+  <div class="meta" id="meta">Chargement…</div>
+  <div class="err" id="err"></div>
+
+  <section class="cards">
+    <div class="card"><div class="label">Valeur totale</div><div class="value" id="c-equity">—</div></div>
+    <div class="card"><div class="label">Gain / perte</div><div class="value" id="c-pnl">—</div><div class="sub" id="c-pnlpct">—</div></div>
+    <div class="card"><div class="label">Cash</div><div class="value" id="c-cash">—</div></div>
+    <div class="card"><div class="label">Trades clôturés</div><div class="value" id="c-trades">—</div></div>
+    <div class="card"><div class="label">Trades gagnants</div><div class="value" id="c-win">—</div></div>
+  </section>
+
+  <h2>Valeur du portefeuille</h2>
+  <div class="panel"><div class="chart-wrap"><canvas id="chart"></canvas></div></div>
+
+  <h2>Positions ouvertes</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Token</th><th>Entrée</th><th>Prix actuel</th><th>Variation</th><th>Durée</th></tr></thead>
+      <tbody id="positions"></tbody>
+    </table>
+  </div>
+
+  <h2>20 derniers trades</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>Token</th><th>Date</th><th>Entrée</th><th>Sortie</th><th>PnL $</th><th>PnL %</th><th>Raison</th></tr></thead>
+      <tbody id="trades"></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+"use strict";
+const REFRESH_MS = 60000;
+const MAX_POINTS = 1500;
+const REASONS = {
+  stop_loss: "Stop-loss", take_profit: "Take-profit", trailing_stop: "Trailing stop",
+  time_exit: "Durée max", low_liquidity: "Liquidité faible", no_data: "Plus de données"
+};
+let chart = null;
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"'`=\/]/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    "`": "&#96;", "=": "&#61;", "/": "&#47;"
+  })[c]);
+}
+function safeUrl(u) {
+  return (typeof u === "string" && /^https:\/\/dexscreener\.com\/[A-Za-z0-9\/_-]+$/.test(u)) ? u : null;
+}
+function num(x) { const n = parseFloat(x); return isFinite(n) ? n : 0; }
+function usd(n) { return (n < 0 ? "-" : "") + "$" + Math.abs(n).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function signedUsd(n) { return (n > 0 ? "+" : "") + usd(n); }
+function pct(n) { return (n > 0 ? "+" : "") + n.toFixed(2).replace(".", ",") + " %"; }
+function price(n) {
+  if (!n) return "—";
+  return "$" + (n >= 1 ? n.toFixed(4) : n.toPrecision(4));
+}
+function cls(n) { return n > 0 ? "pos" : (n < 0 ? "neg" : ""); }
+function duration(fromIso) {
+  const m = Math.max(0, Math.floor((Date.now() - Date.parse(fromIso)) / 60000));
+  const h = Math.floor(m / 60);
+  return h ? `${h} h ${String(m % 60).padStart(2, "0")}` : `${m} min`;
+}
+function fmtDate(isoStr) {
+  const d = new Date(isoStr);
+  return isNaN(d) ? "" : d.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+
+// Petit parseur CSV (gère les guillemets)
+function parseCSV(text) {
+  const rows = []; let row = []; let field = ""; let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  if (!rows.length) return [];
+  const head = rows.shift();
+  return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+async function getText(path) {
+  const r = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(`${path} : HTTP ${r.status}`);
+  return r.text();
+}
+
+function renderCards(state, trades) {
+  const init = num(state.initial_capital) || 1000;
+  const eq = num(state.equity);
+  const pnl = eq - init;
+  const wins = trades.filter(t => num(t.pnl_usd) > 0).length;
+  const n = trades.length;
+  document.getElementById("c-equity").textContent = usd(eq);
+  const p = document.getElementById("c-pnl");
+  p.textContent = signedUsd(pnl); p.className = "value " + cls(pnl);
+  const pp = document.getElementById("c-pnlpct");
+  pp.textContent = pct(pnl / init * 100); pp.className = "sub " + cls(pnl);
+  document.getElementById("c-cash").textContent = usd(num(state.cash));
+  document.getElementById("c-trades").textContent = String(n);
+  document.getElementById("c-win").textContent = n ? (wins / n * 100).toFixed(0) + " %" : "—";
+}
+
+function renderChart(equity) {
+  // Allège la courbe : au plus MAX_POINTS points sur tout l'historique (le dernier point est gardé)
+  let rows = equity;
+  if (rows.length > MAX_POINTS) {
+    const step = Math.ceil(rows.length / MAX_POINTS);
+    rows = rows.filter((_, i) => i % step === 0);
+    if (rows[rows.length - 1] !== equity[equity.length - 1]) rows.push(equity[equity.length - 1]);
+  }
+  const labels = rows.map(r => fmtDate(r.time));
+  const values = rows.map(r => num(r.equity));
+  const init = 1000;
+  const color = values.length && values[values.length - 1] >= init ? "#3fb950" : "#f85149";
+  if (!chart) {
+    chart = new Chart(document.getElementById("chart"), {
+      type: "line",
+      data: { labels, datasets: [{ data: values, borderColor: color, backgroundColor: color + "22",
+        fill: true, pointRadius: 0, borderWidth: 2, tension: 0.2 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: c => usd(c.parsed.y) } } },
+        scales: {
+          x: { ticks: { color: "#8b949e", maxTicksLimit: 8, maxRotation: 0 }, grid: { color: "#21262d" } },
+          y: { ticks: { color: "#8b949e", callback: v => "$" + v }, grid: { color: "#21262d" } }
+        }
+      }
+    });
+  } else {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = values;
+    chart.data.datasets[0].borderColor = color;
+    chart.data.datasets[0].backgroundColor = color + "22";
+    chart.update();
+  }
+}
+
+function tokenCell(symbol, url) {
+  const u = safeUrl(url);
+  const s = esc(symbol || "?");
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${s}</a>` : s;
+}
+
+function renderPositions(state) {
+  const list = Object.values(state.positions || {});
+  const tb = document.getElementById("positions");
+  if (!list.length) { tb.innerHTML = `<tr><td colspan="5" class="empty">Aucune position ouverte</td></tr>`; return; }
+  tb.innerHTML = list.map(p => {
+    const ch = (num(p.last_price) / num(p.entry_price) - 1) * 100;
+    return `<tr><td>${tokenCell(p.symbol, p.url)}</td>
+      <td>${esc(price(num(p.entry_price)))}</td>
+      <td>${esc(price(num(p.last_price)))}</td>
+      <td class="${cls(ch)}">${esc(pct(isFinite(ch) ? ch : 0))}</td>
+      <td>${esc(duration(p.entry_time))}</td></tr>`;
+  }).join("");
+}
+
+function renderTrades(trades) {
+  const last = trades.slice(-20).reverse();
+  const tb = document.getElementById("trades");
+  if (!last.length) { tb.innerHTML = `<tr><td colspan="7" class="empty">Aucun trade clôturé</td></tr>`; return; }
+  tb.innerHTML = last.map(t => {
+    const pu = num(t.pnl_usd), pp = num(t.pnl_pct);
+    return `<tr><td>${esc(t.symbol)}</td>
+      <td>${esc(fmtDate(t.time))}</td>
+      <td>${esc(price(num(t.entry)))}</td>
+      <td>${esc(price(num(t.exit)))}</td>
+      <td class="${cls(pu)}">${esc(signedUsd(pu))}</td>
+      <td class="${cls(pp)}">${esc(pct(pp))}</td>
+      <td>${esc(REASONS[t.reason] || t.reason)}</td></tr>`;
+  }).join("");
+}
+
+async function refresh() {
+  const err = document.getElementById("err");
+  try {
+    const [stateTxt, eqTxt, trTxt] = await Promise.all([
+      getText("data/state.json"), getText("data/equity.csv"), getText("data/trades.csv")
+    ]);
+    const state = JSON.parse(stateTxt);
+    const equity = parseCSV(eqTxt);
+    const trades = parseCSV(trTxt);
+    renderCards(state, trades);
+    renderPositions(state);
+    renderTrades(trades);
+    if (typeof Chart !== "undefined") renderChart(equity);
+    else throw new Error("Chart.js n'a pas pu être chargé (graphique indisponible)");
+    document.getElementById("meta").textContent =
+      `Dernier cycle : ${state.last_run ? fmtDate(state.last_run) : "jamais"} · actualisé à ${new Date().toLocaleTimeString("fr-FR")}`;
+    err.textContent = "";
+  } catch (e) {
+    err.textContent = "Erreur de chargement : " + e.message;
+  }
+}
+
+refresh();
+setInterval(refresh, REFRESH_MS);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+name: Paper trading bot
+
+# Mode de secours (cycle toutes les 5 min). Désactivé par défaut :
+# - sur un dépôt privé, ~290 lancements/jour épuisent vite les minutes gratuites ;
+# - ne pas le faire tourner en même temps que le bot sur serveur (états différents).
+# Pour l'activer (dépôt public), retirer le "#" des deux lignes "schedule" et "cron".
+on:
+  # schedule:
+  #   - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading-bot
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run one bot cycle
+        run: python bot.py
+
+      - name: Commit and push data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git commit -m "data: cycle $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

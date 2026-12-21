@@ -1,0 +1,12 @@
+{
+  "initial_capital": 1000.0,
+  "cash": 1000.0,
+  "positions": {},
+  "seen": [],
+  "trades_count": 0,
+  "wins": 0,
+  "realized_pnl": 0.0,
+  "started_at": null,
+  "last_run": null,
+  "equity": 1000.0
+}
