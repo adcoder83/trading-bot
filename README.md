@@ -8,41 +8,24 @@ Aucun argent réel, aucune clé privée, aucun secret.
 - `bot.py` : le bot (Python, bibliothèque standard). Paramètres en haut du fichier.
 - `serve.py` : sert le tableau de bord (`docs/index.html`) sans cache.
 - `docs/data/` : `state.json`, `equity.csv`, `trades.csv` (écrits par le bot).
-- `.github/workflows/bot.yml` : mode de secours GitHub Actions (manuel par défaut).
+- `.github/workflows/bot.yml` : lance un cycle toutes les 5 minutes.
 
-## Mode recommandé : serveur permanent
+## Mode gratuit (par défaut) : GitHub Actions + GitHub Pages
 
-`python3 bot.py --loop` tourne en continu : positions vérifiées toutes les **15 s**, nouveaux tokens scannés toutes les **60 s**.
-C'est la cadence la plus proche du réel, donc les résultats simulés les plus fiables.
-Un verrou empêche deux bots de tourner en même temps sur le même dossier.
+- GitHub Actions lance `python3 bot.py` toutes les 5 minutes (souvent avec quelques minutes de retard) et commite `docs/data/`.
+- GitHub Pages affiche `docs/index.html`, rafraîchi toutes les 60 s.
+- Le dépôt doit être **public** (il ne contient aucun secret) : minutes Actions illimitées et Pages gratuit.
+- Limite : un stop-loss peut être franchi largement entre deux cycles, les pertes simulées peuvent donc dépasser −25 %.
+- Les conditions de GitHub réservent Actions au développement et aux tests du projet : un usage de ce type reste toléré tant qu'il est léger, mais GitHub peut le restreindre.
 
-### Sur PythonAnywhere (tout depuis le navigateur de l'iPad)
+Mise en route : Settings > Pages > branche `main`, dossier `/docs` ; onglet Actions > activer les workflows > Run workflow.
 
-L'offre gratuite ne permet pas de faire tourner un bot en continu : il faut un compte payant avec une « Always-on task ».
+## Mode serveur (plus fidèle, payant ou VPS)
 
-1. Console **Bash** : `git clone https://github.com/adcoder83/trading-bot.git` (dépôt privé : demande un jeton GitHub en lecture seule, ou rendez le dépôt public).
-2. Copier vos anciens `state.json`, `trades.csv`, `equity.csv` dans `trading-bot/docs/data/` pour garder l'historique (BUBU, Bears… sont repris automatiquement).
-3. Onglet **Tasks** > Always-on task : `python3 /home/VOTRE_PSEUDO/trading-bot/bot.py --loop`
-4. Onglet **Web** > Add a new web app > Manual configuration > Python 3. Dans le fichier WSGI, remplacer tout par :
-   ```python
-   import sys; sys.path.insert(0, "/home/VOTRE_PSEUDO/trading-bot")
-   from serve import application
-   ```
-   puis Reload. Le tableau de bord est sur `https://VOTRE_PSEUDO.pythonanywhere.com`.
-5. Arrêter l'ancien `memecoin_bot.py` dans la console (un seul bot à la fois).
-
-### Sur un VPS
-
-```bash
-python3 bot.py --loop          # le bot (à lancer avec systemd ou tmux)
-python3 serve.py 8000          # le tableau de bord
-```
-
-## Mode de secours : GitHub Actions + Pages
-
-Un cycle toutes les 5 minutes (souvent retardé par GitHub), sans serveur. Moins fidèle : un stop-loss peut être franchi largement entre deux cycles.
-Les conditions de GitHub réservent Actions au développement et aux tests du projet : un bot qui tourne en permanence peut être restreint.
-Pour l'activer : dépôt public, décommenter le `cron` dans le workflow, puis Settings > Pages > branche `main`, dossier `/docs`.
+`python3 bot.py --loop` : positions vérifiées toutes les 15 s, scan toutes les 60 s, verrou anti-doublon.
+`python3 serve.py 8000` sert le tableau de bord. Sur PythonAnywhere, il faut un compte payant (« Always-on task ») ;
+dans le fichier WSGI de la web app : `import sys; sys.path.insert(0, "/home/PSEUDO/trading-bot")` puis `from serve import application`.
+Ne jamais faire tourner ce mode en même temps que GitHub Actions.
 
 ## Règles (modifiables en haut de `bot.py`, une à la fois)
 
@@ -54,8 +37,12 @@ Pour l'activer : dépôt public, décommenter le `cron` dans le workflow, puis S
 
 Les seuils de sortie se basent sur le prix de marché ; le PnL des trades inclut les frais.
 
+## Historique
+
+Les données du premier test sur PythonAnywhere (Bears clôturé, BUBU ouvert) ont été reprises au démarrage.
+
 ## Réinitialiser
 
-Arrêter le bot, supprimer `docs/data/state.json`, `equity.csv` et `trades.csv` : il repart de 1 000 $.
+Désactiver le workflow, supprimer `docs/data/state.json`, `equity.csv` et `trades.csv` : il repart de 1 000 $.
 
 ⚠️ Projet éducatif. Les résultats simulés sont plus optimistes que le réel (pas de tokens impossibles à revendre, pas de bots qui passent devant vous, pas de délai d'exécution). La plupart des memecoins finissent à zéro. Ce n'est pas un conseil financier.

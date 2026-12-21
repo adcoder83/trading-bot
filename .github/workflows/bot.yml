@@ -1,12 +1,10 @@
 name: Paper trading bot
 
-# Mode de secours (cycle toutes les 5 min). Désactivé par défaut :
-# - sur un dépôt privé, ~290 lancements/jour épuisent vite les minutes gratuites ;
-# - ne pas le faire tourner en même temps que le bot sur serveur (états différents).
-# Pour l'activer (dépôt public), retirer le "#" des deux lignes "schedule" et "cron".
+# Un cycle toutes les 5 min (GitHub peut retarder les crons).
+# Le dépôt doit être PUBLIC : minutes illimitées et GitHub Pages gratuits.
 on:
-  # schedule:
-  #   - cron: "*/5 * * * *"
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:

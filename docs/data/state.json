@@ -1,12 +1,33 @@
 {
+  "cash": 934.5250826580227,
+  "positions": {
+    "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc": {
+      "symbol": "BUBU",
+      "name": "",
+      "address": "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc",
+      "pair_address": "",
+      "url": "",
+      "entry_price": 0.0001882,
+      "fill_price": 0.0001882,
+      "qty": 257704.5696068013,
+      "cost_usd": 50.0,
+      "entry_ts": 1797873663.2071097,
+      "entry_time": "2026-12-21T17:21:03Z",
+      "peak_price": 0.0001892,
+      "last_price": 0.0001882,
+      "liquidity": 0.0,
+      "missing": 0
+    }
+  },
+  "seen": [
+    "ERebgQUsVT8VX9mih6Xw9WRpyJaQb9g9FksPpnSJpump",
+    "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc"
+  ],
   "initial_capital": 1000.0,
-  "cash": 1000.0,
-  "positions": {},
-  "seen": [],
-  "trades_count": 0,
+  "trades_count": 1,
   "wins": 0,
-  "realized_pnl": 0.0,
-  "started_at": null,
+  "realized_pnl": -15.47,
+  "started_at": "2026-12-21T16:00:00Z",
   "last_run": null,
-  "equity": 1000.0
+  "equity": 983.03
 }
