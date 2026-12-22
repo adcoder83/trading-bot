@@ -1,5 +1,5 @@
 {
-  "cash": 756.923812,
+  "cash": 813.444684,
   "positions": {
     "FmfvfVzs34gWQgCQ2w4qdP8ZBX9JvS3fPFJawJJJ6Ler": {
       "symbol": "Grinch",
@@ -14,76 +14,8 @@
       "entry_ts": 1797951409.9131026,
       "entry_time": "2026-12-22T14:56:49Z",
       "peak_price": 0.001054,
-      "last_price": 0.001054,
-      "liquidity": 72895.42,
-      "missing": 0
-    },
-    "DAUu3ykk1yS821dwd8oqeykyVPNhkh5Po2e4pUoopump": {
-      "symbol": "Trilly",
-      "name": "Trilly",
-      "address": "DAUu3ykk1yS821dwd8oqeykyVPNhkh5Po2e4pUoopump",
-      "pair_address": "FGDGyPJyo9armXhx9kyDgMR29tGAdFZFSJ6JEksxuE7q",
-      "url": "https://dexscreener.com/solana/fgdgypjyo9armxhx9kydgmr29tgadfzfsj6jeksxue7q",
-      "entry_price": 0.0001343,
-      "fill_price": 0.00013832900000000002,
-      "qty": 361457.10588524456,
-      "cost_usd": 50.0,
-      "entry_ts": 1797951409.9131026,
-      "entry_time": "2026-12-22T14:56:49Z",
-      "peak_price": 0.0001343,
-      "last_price": 0.0001343,
-      "liquidity": 23643.67,
-      "missing": 0
-    },
-    "eJYXFmo74VD7icP9zepGnVuk8r3NchGt19GEq9kpump": {
-      "symbol": "PURRLO",
-      "name": "Don Purrlo",
-      "address": "eJYXFmo74VD7icP9zepGnVuk8r3NchGt19GEq9kpump",
-      "pair_address": "2PU9dbr349LzJTMT6m2xWfQLQRVJekG9H91MFPkfAjRg",
-      "url": "https://dexscreener.com/solana/2pu9dbr349lzjtmt6m2xwfqlqrvjekg9h91mfpkfajrg",
-      "entry_price": 0.0001389,
-      "fill_price": 0.000143067,
-      "qty": 349486.6041784618,
-      "cost_usd": 50.0,
-      "entry_ts": 1797951409.9131026,
-      "entry_time": "2026-12-22T14:56:49Z",
-      "peak_price": 0.0001389,
-      "last_price": 0.0001389,
-      "liquidity": 23229.79,
-      "missing": 0
-    },
-    "G64dLMoT5A5htswsZAKezvdJT8xUATjs7FvkJuLxpump": {
-      "symbol": "KESTREL",
-      "name": "Kestrel",
-      "address": "G64dLMoT5A5htswsZAKezvdJT8xUATjs7FvkJuLxpump",
-      "pair_address": "3cVeuBrGu4bMQeZDK41GnwJQxSMETaNmzqr3xndtXdju",
-      "url": "https://dexscreener.com/solana/3cveubrgu4bmqezdk41gnwjqxsmetanmzqr3xndtxdju",
-      "entry_price": 0.0001584,
-      "fill_price": 0.000163152,
-      "qty": 306462.6851034618,
-      "cost_usd": 50.0,
-      "entry_ts": 1797951409.9131026,
-      "entry_time": "2026-12-22T14:56:49Z",
-      "peak_price": 0.0001584,
-      "last_price": 0.0001584,
-      "liquidity": 24425.64,
-      "missing": 0
-    },
-    "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump": {
-      "symbol": "RYOSHI ",
-      "name": "RYOSHI ",
-      "address": "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump",
-      "pair_address": "C3Kosf4wtCryGXnUuD2JAVdHzTBesGVN1r684hSon9Cf",
-      "url": "https://dexscreener.com/solana/c3kosf4wtcrygxnuud2javdhztbesgvn1r684hson9cf",
-      "entry_price": 0.0002562,
-      "fill_price": 0.000263886,
-      "qty": 189475.75847146116,
-      "cost_usd": 50.0,
-      "entry_ts": 1797951409.9131026,
-      "entry_time": "2026-12-22T14:56:49Z",
-      "peak_price": 0.0002562,
-      "last_price": 0.0002562,
-      "liquidity": 34917.31,
+      "last_price": 0.001033,
+      "liquidity": 76883.81,
       "missing": 0
     }
   },
@@ -100,10 +32,10 @@
     "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump"
   ],
   "initial_capital": 1000.0,
-  "trades_count": 5,
+  "trades_count": 9,
   "wins": 2,
-  "realized_pnl": 6.928728379518141,
+  "realized_pnl": -136.55040000842112,
   "started_at": "2026-12-21T16:00:00Z",
-  "last_run": "2026-12-22T14:56:49Z",
-  "equity": 999.64
+  "last_run": "2026-12-22T20:42:03Z",
+  "equity": 861.02
 }
