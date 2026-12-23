@@ -1,21 +1,21 @@
 {
-  "cash": 782.297505,
+  "cash": 732.622808,
   "positions": {
-    "tbPW8K3kE7KLEqgysmEWLDsG7SWqK5DBnSNjTvzpump": {
-      "symbol": "zSDOGE",
-      "name": "Anonymous Santa Doge",
-      "address": "tbPW8K3kE7KLEqgysmEWLDsG7SWqK5DBnSNjTvzpump",
-      "pair_address": "2FbNYC2N1Xx1atEyNAUxVb1VVTySqaz4i6iW1kAMfW5P",
-      "url": "https://dexscreener.com/solana/2fbnyc2n1xx1ateynauxvb1vvtysqaz4i6iw1kamfw5p",
-      "entry_price": 0.0001847,
-      "fill_price": 0.00019024099999999998,
-      "qty": 262824.52257925476,
+    "HKNk6jczhr4DqX3V1iY5H5JgTa3CK2vPn2mDPANn4TM4": {
+      "symbol": "Parker",
+      "name": "Parker",
+      "address": "HKNk6jczhr4DqX3V1iY5H5JgTa3CK2vPn2mDPANn4TM4",
+      "pair_address": "E8hb42XqQLcQSQgHLfLmZUi4MtEkFmMrbEL6tRf9aRvz",
+      "url": "https://dexscreener.com/solana/e8hb42xqqlcqsqghlflmzui4mtekfmmrbel6trf9arvz",
+      "entry_price": 0.0001255,
+      "fill_price": 0.000129265,
+      "qty": 386802.30534173985,
       "cost_usd": 50.0,
-      "entry_ts": 1798007888.9577386,
-      "entry_time": "2026-12-23T06:38:08Z",
-      "peak_price": 0.0001847,
-      "last_price": 0.0001847,
-      "liquidity": 28063.25,
+      "entry_ts": 1798035587.5650215,
+      "entry_time": "2026-12-23T14:19:47Z",
+      "peak_price": 0.0001255,
+      "last_price": 0.0001255,
+      "liquidity": 23207.54,
       "missing": 0
     }
   },
@@ -30,13 +30,14 @@
     "eJYXFmo74VD7icP9zepGnVuk8r3NchGt19GEq9kpump",
     "G64dLMoT5A5htswsZAKezvdJT8xUATjs7FvkJuLxpump",
     "DKTPwb7sq8nWsNzet8MwBbqW8sbgTmbr7WwEsJF3pump",
-    "tbPW8K3kE7KLEqgysmEWLDsG7SWqK5DBnSNjTvzpump"
+    "tbPW8K3kE7KLEqgysmEWLDsG7SWqK5DBnSNjTvzpump",
+    "HKNk6jczhr4DqX3V1iY5H5JgTa3CK2vPn2mDPANn4TM4"
   ],
   "initial_capital": 1000.0,
-  "trades_count": 10,
+  "trades_count": 11,
   "wins": 2,
-  "realized_pnl": -167.69757857919174,
+  "realized_pnl": -217.37227541110494,
   "started_at": "2026-12-21T16:00:00Z",
-  "last_run": "2026-12-23T06:38:08Z",
-  "equity": 830.84
+  "last_run": "2026-12-23T14:19:47Z",
+  "equity": 781.17
 }
