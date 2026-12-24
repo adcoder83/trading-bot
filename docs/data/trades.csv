@@ -16,3 +16,5 @@ time,symbol,address,entry,exit,pnl_usd,pnl_pct,reason
 2026-12-24T05:59:24Z,ZRC,79tkEHLB8S3zHmpedtBASWmiUXrpRjWJCcpSmbaaAZRC,0.1153,0.122,-0.18,-0.35,time_exit
 2026-12-24T05:59:24Z,XMAS,8bKtTZQ7pMfT86u74wHhVVVhmGqrGxTB26oV8nFDpump,0.0002278,1.353e-06,-49.72,-99.44,low_liquidity
 2026-12-24T05:59:24Z,SC,5kxNGwybJRJzE5C588d7b5YjvgqLbjeJbzJ8VYaHpump,0.0001019,7.348e-05,-16.05,-32.09,stop_loss
+2026-12-24T13:36:12Z,QSOLC,ToMBSVhfkq7xnkJRN4TfvHPBziq45AXizTwjxBcpump,0.0003512,0.0009142,72.57,145.14,take_profit
+2026-12-24T13:36:12Z,KolMas,3hZDcUFZLUUj6wyUmharAmySu5X7NhhXdddbCXvdpump,0.0002787,1.547e-06,-49.74,-99.48,low_liquidity
