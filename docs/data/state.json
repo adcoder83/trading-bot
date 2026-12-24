@@ -1,5 +1,5 @@
 {
-  "cash": 596.527655,
+  "cash": 500.952901,
   "positions": {
     "6JoK3xvAc9xn5Tg3yG55kAherNwhTkTER84nyUFzpump": {
       "symbol": "KEKIUS",
@@ -13,26 +13,9 @@
       "cost_usd": 50.0,
       "entry_ts": 1798056051.8249216,
       "entry_time": "2026-12-23T20:00:51Z",
-      "peak_price": 9.454e-05,
-      "last_price": 9.454e-05,
-      "liquidity": 40602.66,
-      "missing": 0
-    },
-    "2FJMuXQnmRZYmQeEc11n63wEqYozPRMMmLPdPAtqpump": {
-      "symbol": "Ollie",
-      "name": "Ollie",
-      "address": "2FJMuXQnmRZYmQeEc11n63wEqYozPRMMmLPdPAtqpump",
-      "pair_address": "EE3tEjQ8pvubphxR3ebkQKCpFzpc9HvpX86do5YtLU7V",
-      "url": "https://dexscreener.com/solana/ee3tejq8pvubphxr3ebkqkcpfzpc9hvpx86do5ytlu7v",
-      "entry_price": 9.833e-05,
-      "fill_price": 0.0001012799,
-      "qty": 493681.37211825844,
-      "cost_usd": 50.0,
-      "entry_ts": 1798056051.8249216,
-      "entry_time": "2026-12-23T20:00:51Z",
-      "peak_price": 9.833e-05,
-      "last_price": 9.833e-05,
-      "liquidity": 21334.61,
+      "peak_price": 0.0001033,
+      "last_price": 0.0001033,
+      "liquidity": 52573.04,
       "missing": 0
     },
     "79tkEHLB8S3zHmpedtBASWmiUXrpRjWJCcpSmbaaAZRC": {
@@ -47,9 +30,43 @@
       "cost_usd": 50.0,
       "entry_ts": 1798056051.8249216,
       "entry_time": "2026-12-23T20:00:51Z",
-      "peak_price": 0.1153,
-      "last_price": 0.1153,
-      "liquidity": 24479.47,
+      "peak_price": 0.1375,
+      "last_price": 0.1375,
+      "liquidity": 26787.94,
+      "missing": 0
+    },
+    "8bKtTZQ7pMfT86u74wHhVVVhmGqrGxTB26oV8nFDpump": {
+      "symbol": "XMAS",
+      "name": "XMAS",
+      "address": "8bKtTZQ7pMfT86u74wHhVVVhmGqrGxTB26oV8nFDpump",
+      "pair_address": "8CuDaYokkLv6gGYt6G1j5DpieXHNezyTx566WQNnTnuH",
+      "url": "https://dexscreener.com/solana/8cudayokklv6ggyt6g1j5dpiexhnezytx566wqnntnuh",
+      "entry_price": 0.0002278,
+      "fill_price": 0.000234634,
+      "qty": 213097.84600697257,
+      "cost_usd": 50.0,
+      "entry_ts": 1798070998.3103228,
+      "entry_time": "2026-12-24T00:09:58Z",
+      "peak_price": 0.0002278,
+      "last_price": 0.0002278,
+      "liquidity": 31389.61,
+      "missing": 0
+    },
+    "5kxNGwybJRJzE5C588d7b5YjvgqLbjeJbzJ8VYaHpump": {
+      "symbol": "SC",
+      "name": "Santa Claude",
+      "address": "5kxNGwybJRJzE5C588d7b5YjvgqLbjeJbzJ8VYaHpump",
+      "pair_address": "BUcKnrRcmUqE88Gaj9gMCeuZihq9WnhCWAt3cQA1cq5m",
+      "url": "https://dexscreener.com/solana/bucknrrcmuqe88gaj9gmceuzihq9wnhcwat3cqa1cq5m",
+      "entry_price": 0.0001019,
+      "fill_price": 0.000104957,
+      "qty": 476385.56742284936,
+      "cost_usd": 50.0,
+      "entry_ts": 1798070998.3103228,
+      "entry_time": "2026-12-24T00:09:58Z",
+      "peak_price": 0.0001019,
+      "last_price": 0.0001019,
+      "liquidity": 20043.48,
       "missing": 0
     }
   },
@@ -68,13 +85,15 @@
     "HKNk6jczhr4DqX3V1iY5H5JgTa3CK2vPn2mDPANn4TM4",
     "6JoK3xvAc9xn5Tg3yG55kAherNwhTkTER84nyUFzpump",
     "2FJMuXQnmRZYmQeEc11n63wEqYozPRMMmLPdPAtqpump",
-    "79tkEHLB8S3zHmpedtBASWmiUXrpRjWJCcpSmbaaAZRC"
+    "79tkEHLB8S3zHmpedtBASWmiUXrpRjWJCcpSmbaaAZRC",
+    "8bKtTZQ7pMfT86u74wHhVVVhmGqrGxTB26oV8nFDpump",
+    "5kxNGwybJRJzE5C588d7b5YjvgqLbjeJbzJ8VYaHpump"
   ],
   "initial_capital": 1000.0,
-  "trades_count": 12,
+  "trades_count": 13,
   "wins": 2,
-  "realized_pnl": -253.46742877821902,
+  "realized_pnl": -299.0421825052665,
   "started_at": "2026-12-21T16:00:00Z",
-  "last_run": "2026-12-23T20:00:51Z",
-  "equity": 742.16
+  "last_run": "2026-12-24T00:09:58Z",
+  "equity": 708.97
 }
