@@ -30,3 +30,4 @@ time,symbol,address,entry,exit,pnl_usd,pnl_pct,reason
 2026-12-25T17:30:42Z,HELP,2is7HzXNGndkc2zRVC4GbUJRqtnUGPiVCSSdv1BJjzgG,0.002637,0.002263,-9.59,-19.18,time_exit
 2026-12-25T17:30:42Z,STAMP,DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v,9.791e-05,1.355e-05,-43.48,-86.97,stop_loss
 2026-12-25T17:30:42Z,ULTRON,ALXj4BYUA19qwPsdamekep1Dr7tpPXwYtEToou8gpump,0.0001314,1.781e-06,-49.36,-98.72,low_liquidity
+2026-12-25T22:08:30Z,TAPP,2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump,0.0002793,0.000843,92.12,184.24,take_profit

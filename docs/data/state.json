@@ -1,21 +1,38 @@
 {
-  "cash": 32.909167,
+  "cash": 75.031115,
   "positions": {
-    "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump": {
-      "symbol": "TAPP",
-      "name": "tapp",
-      "address": "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump",
-      "pair_address": "HQoce93WzqivuD65QCUzKJwTAoW1D1HeRWSSwqU4gBfN",
-      "url": "https://dexscreener.com/solana/hqoce93wzqivud65qcuzkjwtaow1d1herwsswqu4gbfn",
-      "entry_price": 0.0002793,
-      "fill_price": 0.000287679,
-      "qty": 173804.8310790847,
+    "BWRoQeGzCMJPLgk83YDHNKShDoG5ANrZWLeWV5cgpump": {
+      "symbol": "DOGEHELP",
+      "name": "Doge Help Somebody",
+      "address": "BWRoQeGzCMJPLgk83YDHNKShDoG5ANrZWLeWV5cgpump",
+      "pair_address": "5mJramtitHE1mRUVmUhXsdqAuvMQ6JWfNsPq4nw8Npya",
+      "url": "https://dexscreener.com/solana/5mjramtithe1mruvmuhxsdqauvmq6jwfnspq4nw8npya",
+      "entry_price": 0.0001968,
+      "fill_price": 0.00020270400000000003,
+      "qty": 246665.08801010335,
       "cost_usd": 50.0,
-      "entry_ts": 1798219842.4419289,
-      "entry_time": "2026-12-25T17:30:42Z",
-      "peak_price": 0.0002793,
-      "last_price": 0.0002793,
-      "liquidity": 35810.23,
+      "entry_ts": 1798236510.622648,
+      "entry_time": "2026-12-25T22:08:30Z",
+      "peak_price": 0.0001968,
+      "last_price": 0.0001968,
+      "liquidity": 29516.52,
+      "missing": 0
+    },
+    "BsdMaUepAxXymFEuKEmtkQo8VvFu3r35jGrpxPeEpump": {
+      "symbol": "ZECARD",
+      "name": "Zecard",
+      "address": "BsdMaUepAxXymFEuKEmtkQo8VvFu3r35jGrpxPeEpump",
+      "pair_address": "2xk2wpHMSFhe6fhVVHDRf9im5HcUKyRX6vSxWF6HmKpE",
+      "url": "https://dexscreener.com/solana/2xk2wphmsfhe6fhvvhdrf9im5hcukyrx6vsxwf6hmkpe",
+      "entry_price": 0.000275,
+      "fill_price": 0.00028325000000000003,
+      "qty": 176522.50661959397,
+      "cost_usd": 50.0,
+      "entry_ts": 1798236510.622648,
+      "entry_time": "2026-12-25T22:08:30Z",
+      "peak_price": 0.000275,
+      "last_price": 0.000275,
+      "liquidity": 53842.46,
       "missing": 0
     }
   },
@@ -51,13 +68,15 @@
     "2is7HzXNGndkc2zRVC4GbUJRqtnUGPiVCSSdv1BJjzgG",
     "DepxqkLrKQeia7whYCFQMd7Zuzur3JshmVvg5a4eXL2v",
     "ALXj4BYUA19qwPsdamekep1Dr7tpPXwYtEToou8gpump",
-    "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump"
+    "2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump",
+    "BWRoQeGzCMJPLgk83YDHNKShDoG5ANrZWLeWV5cgpump",
+    "BsdMaUepAxXymFEuKEmtkQo8VvFu3r35jGrpxPeEpump"
   ],
   "initial_capital": 1000.0,
-  "trades_count": 31,
-  "wins": 3,
-  "realized_pnl": -917.0859154197369,
+  "trades_count": 32,
+  "wins": 4,
+  "realized_pnl": -824.9639669980586,
   "started_at": "2026-12-21T16:00:00Z",
-  "last_run": "2026-12-25T17:30:42Z",
-  "equity": 81.45
+  "last_run": "2026-12-25T22:08:30Z",
+  "equity": 172.12
 }
