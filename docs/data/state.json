@@ -1,41 +1,6 @@
 {
-  "cash": 25.331632,
-  "positions": {
-    "BsdMaUepAxXymFEuKEmtkQo8VvFu3r35jGrpxPeEpump": {
-      "symbol": "ZECARD",
-      "name": "Zecard",
-      "address": "BsdMaUepAxXymFEuKEmtkQo8VvFu3r35jGrpxPeEpump",
-      "pair_address": "2xk2wpHMSFhe6fhVVHDRf9im5HcUKyRX6vSxWF6HmKpE",
-      "url": "https://dexscreener.com/solana/2xk2wphmsfhe6fhvvhdrf9im5hcukyrx6vsxwf6hmkpe",
-      "entry_price": 0.000275,
-      "fill_price": 0.00028325000000000003,
-      "qty": 176522.50661959397,
-      "cost_usd": 50.0,
-      "entry_ts": 1798236510.622648,
-      "entry_time": "2026-12-25T22:08:30Z",
-      "peak_price": 0.000275,
-      "last_price": 0.0002233,
-      "liquidity": 49266.21,
-      "missing": 0
-    },
-    "4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump": {
-      "symbol": "JellyStocks",
-      "name": "JellyStocks",
-      "address": "4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump",
-      "pair_address": "9jVScMPu81txq2VqVusJh9P375i4SEHpG6C46YJzQ9CM",
-      "url": "https://dexscreener.com/solana/9jvscmpu81txq2vqvusjh9p375i4sehpg6c46yjzq9cm",
-      "entry_price": 0.0006037,
-      "fill_price": 0.000621811,
-      "qty": 80410.28544043125,
-      "cost_usd": 50.0,
-      "entry_ts": 1798251464.5734208,
-      "entry_time": "2026-12-26T02:17:44Z",
-      "peak_price": 0.0006037,
-      "last_price": 0.0006037,
-      "liquidity": 56456.13,
-      "missing": 0
-    }
-  },
+  "cash": 25.647782,
+  "positions": {},
   "seen": [
     "ERebgQUsVT8VX9mih6Xw9WRpyJaQb9g9FksPpnSJpump",
     "8b2hUCx9AtdBxxfWjMqmZU9CDPg5YkXuACm4QVRGhMBc",
@@ -74,10 +39,10 @@
     "4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump"
   ],
   "initial_capital": 1000.0,
-  "trades_count": 33,
+  "trades_count": 35,
   "wins": 4,
-  "realized_pnl": -874.6634499880341,
+  "realized_pnl": -974.34729954039,
   "started_at": "2026-12-21T16:00:00Z",
-  "last_run": "2026-12-26T02:17:44Z",
-  "equity": 113.29
+  "last_run": "2026-12-26T08:47:49Z",
+  "equity": 25.65
 }

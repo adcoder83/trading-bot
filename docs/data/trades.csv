@@ -32,3 +32,5 @@ time,symbol,address,entry,exit,pnl_usd,pnl_pct,reason
 2026-12-25T17:30:42Z,ULTRON,ALXj4BYUA19qwPsdamekep1Dr7tpPXwYtEToou8gpump,0.0001314,1.781e-06,-49.36,-98.72,low_liquidity
 2026-12-25T22:08:30Z,TAPP,2DJHA6raumg7j1t5GFxzyYLij3sGoEBBsvs1wSs3pump,0.0002793,0.000843,92.12,184.24,take_profit
 2026-12-26T02:17:44Z,DOGEHELP,BWRoQeGzCMJPLgk83YDHNKShDoG5ANrZWLeWV5cgpump,0.0001968,1.256e-06,-49.70,-99.40,low_liquidity
+2026-12-26T08:47:49Z,ZECARD,BsdMaUepAxXymFEuKEmtkQo8VvFu3r35jGrpxPeEpump,0.000275,1.287e-06,-49.78,-99.56,low_liquidity
+2026-12-26T08:47:49Z,JellyStocks,4nmCqF3MP2pD5t8WJnv3DU2UxA2hL3AwHhRqGfCHpump,0.0006037,1.228e-06,-49.90,-99.81,low_liquidity
